@@ -1,0 +1,29 @@
+name: lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.16.2
+
+      - name: Add Bitnami repo
+        run: helm repo add bitnami https://charts.bitnami.com/bitnami && helm repo update
+
+      - name: Build dependencies
+        run: helm dependency build charts/specify7
+
+      - name: Lint chart
+        run: helm lint charts/specify7
+
+      - name: Template chart
+        run: helm template test-release charts/specify7 --debug > /tmp/manifests.yaml

@@ -1,0 +1,4 @@
+# Helm
+charts/specify7/charts/*.tgz
+*.tgz
+.DS_Store

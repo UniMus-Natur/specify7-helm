@@ -1,0 +1,49 @@
+# Example overlay for a generic Specify7 install.
+# Copy and adjust; do not commit real secrets.
+
+image:
+  tag: "v7.11.3"  # pin to a Specify7 release
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+  hosts:
+    - host: specify.example.org
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: specify-tls
+      hosts:
+        - specify.example.org
+
+secrets:
+  # kubectl create secret generic specify-app --from-env-file=.env
+  existingSecret: specify-app
+
+mariadb:
+  auth:
+    existingSecret: specify-app
+    # Secret keys must be: mariadb-root-password, mariadb-password
+
+specify:
+  debug: false
+  secretKey: "change-me"
+  attachmentKey: "change-me"
+  oauth:
+    providers: {}
+
+persistence:
+  storageClass: ""  # must support ReadWriteMany
+  size: 20Gi
+
+assetServer:
+  enabled: true
+  s3:
+    enabled: false
+
+networkPolicy:
+  enabled: true
+  allowAllNamespaces: true
