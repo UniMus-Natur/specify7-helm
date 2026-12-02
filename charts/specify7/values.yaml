@@ -164,7 +164,8 @@ assetServer:
     port: 80
   resources: {}
   # S3-backed attachments (specify-asset-service:s3-commands). When enabled, the
-  # attachments PVC is not used; objects live under originals/ and thumbnails/.
+  # settings ConfigMap sets STORAGE_BACKEND=s3. Objects live under originals/
+  # and thumbnails/ in the bucket. The image otherwise writes to its own disk.
   s3:
     enabled: false
     bucket: ""

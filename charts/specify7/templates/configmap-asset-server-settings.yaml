@@ -22,6 +22,9 @@ data:
     SERVER_PORT = PORT
     DEVELOPMENT_PORT = PORT
 
+    # Without this the s3-commands image stores originals on the container disk.
+    STORAGE_BACKEND = 's3'
+
     COLLECTION_S3_PATHS = {
     {{- range .Values.assetServer.collections }}
         {{ . | quote }}: 's3://{{ $.Values.assetServer.s3.bucket }}/{{ $.Values.assetServer.s3.prefix }}',
